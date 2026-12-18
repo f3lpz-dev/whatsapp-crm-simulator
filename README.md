@@ -11,16 +11,16 @@ Projeto desenvolvido para o processo seletivo de Analista de Implementação.
 
 ## Stack
 
-| Camada | Tecnologia | Por quê |
-|---|---|---|
-| Linguagem | TypeScript | Tipagem no front e no back; é a linguagem com que tenho mais familiaridade |
-| Back-end | Node.js + Express | Stack que já uso no dia a dia; simples e rápida para criar APIs |
-| Banco | PostgreSQL | Banco relacional que já domino; os dados (contatos e mensagens) são relacionais |
-| Front-end | React + Vite | Setup rápido e leve; não há necessidade de SSR |
-| Rotas | React Router | Separa as telas do simulador e do CRM no mesmo app |
-| Estilo | Tailwind CSS | Agiliza a criação de uma interface limpa |
-| Testes | Vitest + Supertest | Testes rápidos e com a mesma ferramenta no front e no back |
-| Infra | Docker Compose | Sobe todo o projeto com um comando |
+| Camada    | Tecnologia         | Por quê                                                                         |
+| --------- | ------------------ | ------------------------------------------------------------------------------- |
+| Linguagem | TypeScript         | Tipagem no front e no back; é a linguagem com que tenho mais familiaridade      |
+| Back-end  | Node.js + Express  | Stack que já uso no dia a dia; simples e rápida para criar APIs                 |
+| Banco     | PostgreSQL         | Banco relacional que já domino; os dados (contatos e mensagens) são relacionais |
+| Front-end | React + Vite       | Setup rápido e leve; não há necessidade de SSR                                  |
+| Rotas     | React Router       | Separa as telas do simulador e do CRM no mesmo app                              |
+| Estilo    | Tailwind CSS       | Agiliza a criação de uma interface limpa                                        |
+| Testes    | Vitest + Supertest | Testes rápidos e com a mesma ferramenta no front e no back                      |
+| Infra     | Docker Compose     | Sobe todo o projeto com um comando                                              |
 
 ## Status
 
