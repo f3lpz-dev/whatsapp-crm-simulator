@@ -4,6 +4,7 @@ import { errorHandler } from "./middlewares/error-handler.js";
 import { notFound } from "./middlewares/not-found.js";
 import { healthRoutes } from "./routes/health.routes.js";
 import { webhookRoutes } from "./routes/webhook.routes.js";
+import { contactRoutes } from "./routes/contact.routes.js";
 
 export const app = express();
 
@@ -14,6 +15,7 @@ app.use(express.json());
 
 app.use(healthRoutes);
 app.use(webhookRoutes);
+app.use(contactRoutes);
 
 // Sempre no fim: primeiro o 404, depois o tratamento de erros
 app.use(notFound);

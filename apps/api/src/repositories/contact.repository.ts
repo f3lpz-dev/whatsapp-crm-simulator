@@ -8,4 +8,17 @@ export const contactRepository = {
       update: { name },
     });
   },
+
+  // Todos os contatos, cada um com a SUA última mensagem (só 1, a mais recente)
+  findAllWithLastMessage() {
+    return prisma.contact.findMany({
+      include: {
+        messages: {
+          orderBy: { created_at: "desc" },
+          take: 1,
+          select: { content: true, direction: true, created_at: true },
+        },
+      },
+    });
+  },
 };
