@@ -21,3 +21,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Prisma Client gerado (recriado com "prisma generate")
+apps/api/src/generated/

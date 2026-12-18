@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+
+  @@map("contact_status")
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+
+  @@map("message_direction")
+}
+
+model Contact {
+  id         String        @id @default(uuid()) @db.Uuid
+  name       String
+  phone      String        @unique
+  status     ContactStatus @default(NEW)
+  created_at DateTime      @default(now())
+  updated_at DateTime      @updatedAt
+  messages   Message[]
+
+  @@map("contacts")
+}
+
+model Message {
+  id         String           @id @default(uuid()) @db.Uuid
+  contact_id String           @db.Uuid
+  direction  MessageDirection
+  content    String
+  created_at DateTime         @default(now())
+  contact    Contact          @relation(fields: [contact_id], references: [id])
+
+  @@index([contact_id, created_at])
+  @@map("messages")
+}
