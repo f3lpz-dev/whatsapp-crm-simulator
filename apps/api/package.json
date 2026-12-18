@@ -21,6 +21,7 @@
     "dev": "prisma generate && tsx watch src/server.ts",
     "build": "prisma generate && tsc",
     "start": "node dist/server.js",
-    "typecheck": "prisma generate && tsc --noEmit"
+    "typecheck": "prisma generate && tsc --noEmit",
+    "migrate:deploy": "prisma migrate deploy"
   }
 }
