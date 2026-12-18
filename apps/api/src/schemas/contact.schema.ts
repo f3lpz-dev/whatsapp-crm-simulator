@@ -14,3 +14,11 @@ export const messagesQuerySchema = z.object({
     .max(100, "O limit pode ser no máximo 100")
     .default(50),
 });
+
+// Corpo da resposta do atendente: { text }
+export const replyMessageSchema = z.object({
+  text: z
+    .string({ error: "Informe a mensagem" })
+    .trim()
+    .min(1, "A mensagem não pode estar vazia"),
+});
