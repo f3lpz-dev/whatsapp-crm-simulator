@@ -3,6 +3,7 @@ import express from "express";
 import { errorHandler } from "./middlewares/error-handler.js";
 import { notFound } from "./middlewares/not-found.js";
 import { healthRoutes } from "./routes/health.routes.js";
+import { webhookRoutes } from "./routes/webhook.routes.js";
 
 export const app = express();
 
@@ -12,6 +13,7 @@ app.use(cors({ origin: process.env.WEB_URL || "http://localhost:5173" }));
 app.use(express.json());
 
 app.use(healthRoutes);
+app.use(webhookRoutes);
 
 // Sempre no fim: primeiro o 404, depois o tratamento de erros
 app.use(notFound);
