@@ -28,14 +28,14 @@ sequenceDiagram
   participant D as PostgreSQL
   participant R as Atendente (CRM)
 
-  C->>A: POST /webhook/whatsapp (nome, telefone, texto)
+  C->>A: POST /webhook/whatsapp (name, phone, text)
   A->>A: valida o payload (Zod)
   A->>D: encontra ou cria o contato pelo telefone
-  A->>D: grava a mensagem (direção: entrada)
+  A->>D: grava a mensagem (direction: INBOUND)
   A-->>C: 200 OK
   A-->>R: WebSocket: nova mensagem
   R->>A: POST /contacts/:id/messages (resposta)
-  A->>D: grava a mensagem (direção: saída)
+  A->>D: grava a mensagem (direction: OUTBOUND)
   A-->>C: WebSocket: resposta do atendente
 ```
 
@@ -46,23 +46,24 @@ erDiagram
   CONTACTS ||--o{ MESSAGES : possui
   CONTACTS {
     uuid id
-    string nome
-    string telefone "único"
-    string status "NOVO | EM_ATENDIMENTO | FECHADO"
-    timestamp criado_em
-    timestamp atualizado_em
+    string name
+    string phone "único"
+    enum status "NEW | IN_PROGRESS | CLOSED"
+    timestamp created_at
+    timestamp updated_at
   }
   MESSAGES {
     uuid id
     uuid contact_id
-    string direcao "ENTRADA | SAIDA"
-    text conteudo
-    timestamp criado_em
+    enum direction "INBOUND | OUTBOUND"
+    text content
+    timestamp created_at
   }
 ```
 
-- O **telefone é único**: a mesma pessoa enviando de novo não gera um contato duplicado.
-- A **direção** separa as mensagens do cliente (entrada) das do atendente (saída).
+- O **telefone (`phone`) é único**: a mesma pessoa enviando de novo não gera um contato duplicado.
+- A **direção (`direction`)** separa as mensagens do cliente (`INBOUND`) das do atendente (`OUTBOUND`).
+- Os nomes no banco e no código ficam em inglês. Na tela, os status aparecem em português (Novo, Em atendimento, Fechado).
 
 ## Organização do back-end (camadas)
 
