@@ -75,13 +75,13 @@ repositories  → acesso ao banco (Prisma)
 
 ## Endpoints planejados
 
-| Método | Rota | Usado por | Descrição |
-|---|---|---|---|
-| POST | `/webhook/whatsapp` | Simulador | Recebe uma mensagem do cliente |
-| GET | `/contacts` | CRM | Lista os contatos |
-| GET | `/contacts/:id/messages` | CRM | Histórico da conversa |
-| POST | `/contacts/:id/messages` | CRM | Resposta do atendente |
-| PATCH | `/contacts/:id/status` | CRM | Altera o status do contato |
+| Método | Rota                     | Usado por | Descrição                      |
+| ------ | ------------------------ | --------- | ------------------------------ |
+| POST   | `/webhook/whatsapp`      | Simulador | Recebe uma mensagem do cliente |
+| GET    | `/contacts`              | CRM       | Lista os contatos              |
+| GET    | `/contacts/:id/messages` | CRM       | Histórico da conversa          |
+| POST   | `/contacts/:id/messages` | CRM       | Resposta do atendente          |
+| PATCH  | `/contacts/:id/status`   | CRM       | Altera o status do contato     |
 
 ## Estrutura do repositório
 

@@ -9,20 +9,20 @@ O desafio pede um ambiente com front-end, back-end e banco de dados que simule o
 
 ## Decisão
 
-| Camada | Tecnologia |
-|---|---|
-| Linguagem | TypeScript (front e back) |
-| Back-end | Node.js + Express |
-| Tempo real | Socket.IO |
-| Validação | Zod |
-| ORM | Prisma |
-| Banco | PostgreSQL |
-| Front-end | React + Vite |
-| Rotas do front | React Router |
-| Estilo | Tailwind CSS |
-| Testes | Vitest + Supertest |
-| Infra | Docker Compose |
-| CI | GitHub Actions |
+| Camada         | Tecnologia                |
+| -------------- | ------------------------- |
+| Linguagem      | TypeScript (front e back) |
+| Back-end       | Node.js + Express         |
+| Tempo real     | Socket.IO                 |
+| Validação      | Zod                       |
+| ORM            | Prisma                    |
+| Banco          | PostgreSQL                |
+| Front-end      | React + Vite              |
+| Rotas do front | React Router              |
+| Estilo         | Tailwind CSS              |
+| Testes         | Vitest + Supertest        |
+| Infra          | Docker Compose            |
+| CI             | GitHub Actions            |
 
 ## Motivos
 
