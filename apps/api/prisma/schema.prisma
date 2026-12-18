@@ -40,7 +40,7 @@ model Message {
   direction  MessageDirection
   content    String
   created_at DateTime         @default(now())
-  contact    Contact          @relation(fields: [contact_id], references: [id])
+  contact    Contact          @relation(fields: [contact_id], references: [id], onDelete: Cascade)
 
   @@index([contact_id, created_at])
   @@map("messages")

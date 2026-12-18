@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "seed": "npm run seed -w apps/api"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
