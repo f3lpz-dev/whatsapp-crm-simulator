@@ -21,4 +21,9 @@ export const contactRepository = {
       },
     });
   },
+
+  // Um contato pelo id, ou null se não existir
+  findById(id: string) {
+    return prisma.contact.findUnique({ where: { id } });
+  },
 };
