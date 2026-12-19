@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { getContactMessages, replyToContact } from "../../api/client";
-import type { ContactListItem, Message } from "../../api/types";
+import type { ContactListItem, ContactStatus, Message } from "../../api/types";
 import { MessageBubble } from "../MessageBubble";
 import { MessageInput } from "../MessageInput";
+import { StatusSelect } from "./StatusSelect";
 
 type Props = {
   contact: ContactListItem;
   onReplied: (message: Message) => void;
+  onStatusChange: (status: ContactStatus) => Promise<void>;
 };
 
 // O CrmPage usa key={contact.id}: trocar de contato monta uma conversa nova,
 // com o state zerado.
-export function Conversation({ contact, onReplied }: Props) {
+export function Conversation({ contact, onReplied, onStatusChange }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -91,6 +93,7 @@ export function Conversation({ contact, onReplied }: Props) {
           </h2>
           <p className="text-xs text-gray-500">{contact.phone}</p>
         </div>
+        <StatusSelect status={contact.status} onChange={onStatusChange} />
       </header>
 
       <div

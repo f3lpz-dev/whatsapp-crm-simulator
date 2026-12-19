@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { getContacts } from "../api/client";
-import type { ContactListItem, Message } from "../api/types";
+import { getContacts, updateContactStatus } from "../api/client";
+import type { ContactListItem, ContactStatus, Message } from "../api/types";
 import { ContactList } from "../components/crm/ContactList";
 import { Conversation } from "../components/crm/Conversation";
 
@@ -53,6 +53,20 @@ export function CrmPage() {
     setReloadKey((key) => key + 1);
   }
 
+  // Muda na tela na hora (atualização otimista). Se a API recusar, volta ao
+  // status anterior e repassa o erro para o seletor mostrar.
+  async function handleStatusChange(id: string, status: ContactStatus) {
+    const previous = contacts.find((contact) => contact.id === id)?.status;
+    setContacts((current) => setStatus(current, id, status));
+
+    try {
+      await updateContactStatus(id, status);
+    } catch (err) {
+      if (previous) setContacts((current) => setStatus(current, id, previous));
+      throw err;
+    }
+  }
+
   function reloadContacts() {
     setLoading(true);
     setReloadKey((key) => key + 1);
@@ -90,6 +104,9 @@ export function CrmPage() {
               key={selectedContact.id}
               contact={selectedContact}
               onReplied={handleReplied}
+              onStatusChange={(status) =>
+                handleStatusChange(selectedContact.id, status)
+              }
             />
           ) : (
             <p className="m-auto text-gray-500">
@@ -115,4 +132,14 @@ function moveToTop(
     { ...contact, ...changes },
     ...contacts.filter((item) => item.id !== id),
   ];
+}
+
+function setStatus(
+  contacts: ContactListItem[],
+  id: string,
+  status: ContactStatus,
+) {
+  return contacts.map((contact) =>
+    contact.id === id ? { ...contact, status } : contact,
+  );
 }

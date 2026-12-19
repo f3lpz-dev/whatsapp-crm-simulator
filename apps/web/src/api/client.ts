@@ -1,4 +1,10 @@
-import type { ContactListItem, Message, WebhookPayload } from "./types";
+import type {
+  Contact,
+  ContactListItem,
+  ContactStatus,
+  Message,
+  WebhookPayload,
+} from "./types";
 
 // Só variáveis com prefixo VITE_ chegam ao navegador, e todo mundo consegue ler.
 // Nunca coloque segredo aqui.
@@ -71,5 +77,12 @@ export function replyToContact(contactId: string, text: string) {
   return request<Message>(`/contacts/${contactId}/messages`, {
     method: "POST",
     body: JSON.stringify({ text }),
+  });
+}
+
+export function updateContactStatus(contactId: string, status: ContactStatus) {
+  return request<Contact>(`/contacts/${contactId}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
   });
 }
