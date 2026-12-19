@@ -1,5 +1,7 @@
 # WhatsApp → CRM Simulator
 
+[![CI](https://github.com/f3lpz-dev/whatsapp-crm-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/f3lpz-dev/whatsapp-crm-simulator/actions/workflows/ci.yml)
+
 Ambiente simples de mensageria que simula o WhatsApp enviando mensagens para um CRM.
 Projeto desenvolvido para o processo seletivo de Analista de Implementação.
 
