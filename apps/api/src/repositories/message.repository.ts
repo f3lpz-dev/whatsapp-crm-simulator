@@ -1,4 +1,4 @@
-import type { MessageDirection } from "../generated/prisma/client.js";
+import type { MessageDirection, Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../lib/prisma.js";
 
 type CreateMessageData = {
@@ -8,8 +8,9 @@ type CreateMessageData = {
 };
 
 export const messageRepository = {
-  create(data: CreateMessageData) {
-    return prisma.message.create({ data });
+  // Pode rodar dentro de uma transação: é só passar o "tx" como segundo parâmetro
+  create(data: CreateMessageData, db: Prisma.TransactionClient = prisma) {
+    return db.message.create({ data });
   },
 
   // As N mensagens MAIS RECENTES de um contato (vêm da mais nova para a mais velha)

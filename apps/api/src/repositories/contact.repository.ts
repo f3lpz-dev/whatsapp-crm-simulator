@@ -1,3 +1,4 @@
+import type { ContactStatus, Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../lib/prisma.js";
 
 export const contactRepository = {
@@ -25,5 +26,14 @@ export const contactRepository = {
   // Um contato pelo id, ou null se não existir
   findById(id: string) {
     return prisma.contact.findUnique({ where: { id } });
+  },
+
+  // Muda o status de um contato (também pode rodar dentro de uma transação)
+  updateStatus(
+    id: string,
+    status: ContactStatus,
+    db: Prisma.TransactionClient = prisma,
+  ) {
+    return db.contact.update({ where: { id }, data: { status } });
   },
 };
