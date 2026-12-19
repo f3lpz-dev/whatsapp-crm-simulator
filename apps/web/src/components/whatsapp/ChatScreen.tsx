@@ -18,7 +18,7 @@ export function ChatScreen({ identity, onSwitchUser }: Props) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sendingRef = useRef(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   // Tempo real: entra na sala do próprio telefone e escuta as respostas
   useEffect(() => {
@@ -55,7 +55,8 @@ export function ChatScreen({ identity, onSwitchUser }: Props) {
 
   // Sempre que chega mensagem nova, rola até o fim
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ block: "end" });
+    const box = scrollRef.current;
+    if (box) box.scrollTop = box.scrollHeight;
   }, [messages.length]);
 
   async function handleSend() {
@@ -106,7 +107,10 @@ export function ChatScreen({ identity, onSwitchUser }: Props) {
         </button>
       </header>
 
-      <div className="flex-1 space-y-2 overflow-y-auto bg-[#efeae2] p-3">
+      <div
+        ref={scrollRef}
+        className="flex-1 space-y-2 overflow-y-auto bg-[#efeae2] p-3"
+      >
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-gray-600">
             <p className="font-semibold">Nenhuma mensagem ainda.</p>
@@ -123,7 +127,6 @@ export function ChatScreen({ identity, onSwitchUser }: Props) {
             />
           ))
         )}
-        <div ref={bottomRef} />
       </div>
 
       <footer className="space-y-2 border-t border-gray-200 bg-gray-100 p-3">
