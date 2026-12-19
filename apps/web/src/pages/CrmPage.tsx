@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { getContacts, updateContactStatus } from "../api/client";
-import type { ContactListItem, ContactStatus, Message } from "../api/types";
+import { connectSocket, socket } from "../api/socket";
+import type {
+  Contact,
+  ContactListItem,
+  ContactStatus,
+  Message,
+  NewMessageEvent,
+} from "../api/types";
 import { ContactList } from "../components/crm/ContactList";
 import { Conversation } from "../components/crm/Conversation";
 
@@ -66,6 +73,43 @@ export function CrmPage() {
       throw err;
     }
   }
+
+  // Tempo real: entra na sala "crm" e escuta as novidades
+  useEffect(() => {
+    // Entra na sala a cada conexão, inclusive nas reconexões
+    function joinRoom() {
+      socket.emit("crm:join");
+    }
+
+    // A conexão caiu e voltou: pode ter perdido eventos, então busca de novo
+    function handleReconnect() {
+      setReloadKey((key) => key + 1);
+    }
+
+    // Mensagem nova de um cliente: atualiza a prévia e leva o contato ao topo.
+    // Um telefone novo entra na lista.
+    function handleNewMessage({ message, contact }: NewMessageEvent) {
+      setContacts((current) => upsertToTop(current, contact, message));
+    }
+
+    function handleContactUpdated(contact: Contact) {
+      setContacts((current) => setStatus(current, contact.id, contact.status));
+    }
+
+    socket.on("connect", joinRoom);
+    socket.io.on("reconnect", handleReconnect);
+    socket.on("message:new", handleNewMessage);
+    socket.on("contact:updated", handleContactUpdated);
+    if (socket.connected) joinRoom();
+    else connectSocket();
+
+    return () => {
+      socket.off("connect", joinRoom);
+      socket.io.off("reconnect", handleReconnect);
+      socket.off("message:new", handleNewMessage);
+      socket.off("contact:updated", handleContactUpdated);
+    };
+  }, []);
 
   function reloadContacts() {
     setLoading(true);
@@ -142,4 +186,25 @@ function setStatus(
   return contacts.map((contact) =>
     contact.id === id ? { ...contact, status } : contact,
   );
+}
+
+// Coloca o contato no topo com a mensagem nova, criando se ainda não existir
+function upsertToTop(
+  contacts: ContactListItem[],
+  contact: Contact,
+  message: Message,
+): ContactListItem[] {
+  const item: ContactListItem = {
+    id: contact.id,
+    name: contact.name,
+    phone: contact.phone,
+    status: contact.status,
+    last_message: {
+      content: message.content,
+      direction: message.direction,
+      created_at: message.created_at,
+    },
+  };
+
+  return [item, ...contacts.filter((current) => current.id !== contact.id)];
 }

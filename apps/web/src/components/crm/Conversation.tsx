@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { getContactMessages, replyToContact } from "../../api/client";
-import type { ContactListItem, ContactStatus, Message } from "../../api/types";
+import { socket } from "../../api/socket";
+import type {
+  ContactListItem,
+  ContactStatus,
+  Message,
+  NewMessageEvent,
+} from "../../api/types";
 import { MessageBubble } from "../MessageBubble";
 import { MessageInput } from "../MessageInput";
 import { StatusSelect } from "./StatusSelect";
@@ -18,6 +24,10 @@ export function Conversation({ contact, onReplied, onStatusChange }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Fica true enquanto o atendente está no fim da conversa
+  const stickToBottomRef = useRef(true);
+  // Mudar esta chave busca o histórico de novo (usado na reconexão)
+  const [reloadKey, setReloadKey] = useState(0);
 
   // Campo de resposta. Como a conversa é recriada a cada contato (key),
   // o texto digitado nunca vai para a pessoa errada.
@@ -47,7 +57,44 @@ export function Conversation({ contact, onReplied, onStatusChange }: Props) {
       });
 
     return () => controller.abort();
+  }, [contact.id, reloadKey]);
+
+  // Tempo real: mensagem nova DESTE contato entra na conversa aberta.
+  // A conversa é recriada a cada contato (key), então o contact.id aqui
+  // é sempre o do contato que está na tela.
+  useEffect(() => {
+    function handleNewMessage({ message }: NewMessageEvent) {
+      if (message.contact_id !== contact.id) return;
+      addMessage(message);
+    }
+
+    function handleReconnect() {
+      setReloadKey((key) => key + 1);
+    }
+
+    socket.on("message:new", handleNewMessage);
+    socket.io.on("reconnect", handleReconnect);
+    return () => {
+      socket.off("message:new", handleNewMessage);
+      socket.io.off("reconnect", handleReconnect);
+    };
   }, [contact.id]);
+
+  // Confere pelo id antes de adicionar: a mesma mensagem nunca aparece duas vezes
+  function addMessage(message: Message) {
+    setMessages((current) =>
+      current.some((item) => item.id === message.id)
+        ? current
+        : [...current, message],
+    );
+  }
+
+  function handleScroll() {
+    const box = scrollRef.current;
+    if (!box) return;
+    stickToBottomRef.current =
+      box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  }
 
   async function handleSend() {
     if (sendingRef.current || text.trim() === "") return;
@@ -57,11 +104,9 @@ export function Conversation({ contact, onReplied, onStatusChange }: Props) {
 
     try {
       const message = await replyToContact(contact.id, text);
-      setMessages((current) =>
-        current.some((item) => item.id === message.id)
-          ? current
-          : [...current, message],
-      );
+      // Quem acabou de responder quer ver a própria mensagem
+      stickToBottomRef.current = true;
+      addMessage(message);
       setText("");
       onReplied(message);
     } catch (err) {
@@ -75,10 +120,11 @@ export function Conversation({ contact, onReplied, onStatusChange }: Props) {
     }
   }
 
-  // Abre na última mensagem
+  // Abre na última mensagem. Depois, só rola sozinho se o atendente já
+  // estiver no fim: quem está lendo mensagens antigas não perde o lugar.
   useEffect(() => {
     const box = scrollRef.current;
-    if (box) box.scrollTop = box.scrollHeight;
+    if (box && stickToBottomRef.current) box.scrollTop = box.scrollHeight;
   }, [messages.length]);
 
   return (
@@ -98,6 +144,7 @@ export function Conversation({ contact, onReplied, onStatusChange }: Props) {
 
       <div
         ref={scrollRef}
+        onScroll={handleScroll}
         className="flex-1 space-y-2 overflow-y-auto bg-[#efeae2] px-6 py-4"
       >
         {loading ? (

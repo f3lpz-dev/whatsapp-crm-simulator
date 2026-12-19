@@ -36,3 +36,9 @@ export type WebhookPayload = {
   phone: string;
   text: string;
 };
+
+// Payload do evento message:new do Socket.IO
+export type NewMessageEvent = {
+  message: Message;
+  contact: Contact;
+};
