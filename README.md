@@ -22,6 +22,18 @@ Projeto desenvolvido para o processo seletivo de Analista de Implementação.
 | Testes    | Vitest + Supertest | Testes rápidos e com a mesma ferramenta no front e no back                      |
 | Infra     | Docker Compose     | Sobe todo o projeto com um comando                                              |
 
+## Wireframes
+
+O layout das duas telas foi desenhado antes do código, em baixa fidelidade (estrutura e hierarquia, sem cores). Os arquivos ficam versionados em [`docs/wireframes/`](docs/wireframes/), em SVG, e abrem direto no GitHub, sem login.
+
+**Simulador de WhatsApp:** identificação (com erro de validação), chat, conversa vazia e falha no envio.
+
+![Wireframe do simulador de WhatsApp](docs/wireframes/simulador.svg)
+
+**CRM:** nenhum contato ainda, nenhum contato selecionado e contato selecionado.
+
+![Wireframe do CRM](docs/wireframes/crm.svg)
+
 ## Status
 
 - [x] Definição de stack e arquitetura

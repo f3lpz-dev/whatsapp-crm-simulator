@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1580" viewBox="0 0 1040 1580">
+<rect width="100%" height="100%" fill="#f4f4f4"/>
+<text x="20" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111" font-weight="bold" text-anchor="start" font-style="normal">Wireframe — CRM (/crm)</text>
+<text x="20" y="50" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Três áreas: lista de contatos (esquerda), conversa (centro) e status no topo da conversa. Status com texto + estilo do badge (cheio, cinza, tracejado), sem depender só de cor.</text>
+<text x="20" y="88" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">A. Nenhum contato ainda</text>
+<rect x="20" y="100" width="1000" height="440" rx="8" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<rect x="20" y="100" width="1000" height="40" rx="8" fill="#cfcfcf" stroke="#555" stroke-width="1"/>
+<text x="36" y="126" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">CRM — Atendimento</text>
+<rect x="20" y="140" width="300" height="400" rx="0" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="36" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Contatos</text>
+<line x1="20" y1="172" x2="320" y2="172" stroke="#bbb"/>
+<text x="170" y="300" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#666" font-weight="bold" text-anchor="middle" font-style="normal">Nenhuma mensagem recebida ainda</text>
+<text x="170" y="318" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="middle" font-style="normal">Os contatos aparecem aqui quando</text>
+<text x="170" y="334" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="middle" font-style="normal">alguém escrever pelo WhatsApp.</text>
+<text x="670" y="350" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#888" font-weight="normal" text-anchor="middle" font-style="normal">Selecione um contato para ver a conversa</text>
+<text x="20" y="588" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">B. Nenhum contato selecionado</text>
+<rect x="20" y="600" width="1000" height="440" rx="8" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<rect x="20" y="600" width="1000" height="40" rx="8" fill="#cfcfcf" stroke="#555" stroke-width="1"/>
+<text x="36" y="626" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">CRM — Atendimento</text>
+<rect x="20" y="640" width="300" height="400" rx="0" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="36" y="662" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Contatos</text>
+<line x1="20" y1="672" x2="320" y2="672" stroke="#bbb"/>
+<rect x="24" y="680" width="292" height="70" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="700" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Fernanda Alves</text>
+<text x="306" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 12:00</text>
+<text x="40" y="716" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000003</text>
+<text x="40" y="740" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Recebi e aprovei. Obrigada pelo aten…</text>
+<rect x="248" y="706" width="58" height="18" rx="9" fill="#fff" stroke="#999" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="277.0" y="719" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#333" font-weight="bold" text-anchor="middle" font-style="normal">Fechado</text>
+<rect x="24" y="756" width="292" height="70" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="776" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Ricardo Lima</text>
+<text x="306" y="776" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 10:22</text>
+<text x="40" y="792" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000002</text>
+<text x="40" y="816" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Perfeito. A montagem já está inclusa?</text>
+<rect x="206" y="782" width="100" height="18" rx="9" fill="#ddd" stroke="#555" stroke-width="1"/>
+<text x="256.0" y="795" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#333" font-weight="bold" text-anchor="middle" font-style="normal">Em atendimento</text>
+<rect x="24" y="832" width="292" height="70" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="852" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Mariana Souza</text>
+<text x="306" y="852" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 09:40</text>
+<text x="40" y="868" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000001</text>
+<text x="40" y="892" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">A cozinha tem 3,20 m por 2,50 m. Voc…</text>
+<rect x="262" y="858" width="44" height="18" rx="9" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="284.0" y="871" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Novo</text>
+<text x="670" y="850" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#888" font-weight="normal" text-anchor="middle" font-style="normal">Selecione um contato para ver a conversa</text>
+<text x="30" y="1004" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Ordem de GET /contacts: quem falou por último</text>
+<text x="30" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">em cima. Prévia longa cortada com reticências.</text>
+<text x="20" y="1088" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">C. Contato selecionado</text>
+<rect x="20" y="1100" width="1000" height="440" rx="8" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<rect x="20" y="1100" width="1000" height="40" rx="8" fill="#cfcfcf" stroke="#555" stroke-width="1"/>
+<text x="36" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">CRM — Atendimento</text>
+<rect x="20" y="1140" width="300" height="400" rx="0" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="36" y="1162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Contatos</text>
+<line x1="20" y1="1172" x2="320" y2="1172" stroke="#bbb"/>
+<rect x="24" y="1180" width="292" height="70" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="1200" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Fernanda Alves</text>
+<text x="306" y="1200" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 12:00</text>
+<text x="40" y="1216" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000003</text>
+<text x="40" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Recebi e aprovei. Obrigada pelo aten…</text>
+<rect x="248" y="1206" width="58" height="18" rx="9" fill="#fff" stroke="#999" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="277.0" y="1219" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#333" font-weight="bold" text-anchor="middle" font-style="normal">Fechado</text>
+<rect x="24" y="1256" width="292" height="70" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Ricardo Lima</text>
+<text x="306" y="1276" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 10:22</text>
+<text x="40" y="1292" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000002</text>
+<text x="40" y="1316" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Perfeito. A montagem já está inclusa?</text>
+<rect x="206" y="1282" width="100" height="18" rx="9" fill="#ddd" stroke="#555" stroke-width="1"/>
+<text x="256.0" y="1295" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#333" font-weight="bold" text-anchor="middle" font-style="normal">Em atendimento</text>
+<rect x="24" y="1332" width="292" height="70" rx="4" fill="#e3e3e3" stroke="#333" stroke-width="2"/>
+<rect x="24" y="1332" width="6" height="70" rx="0" fill="#333" stroke="none" stroke-width="1"/>
+<text x="40" y="1352" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Mariana Souza</text>
+<text x="306" y="1352" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">15/12 09:40</text>
+<text x="40" y="1368" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">5511900000001</text>
+<text x="40" y="1392" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">A cozinha tem 3,20 m por 2,50 m. Voc…</text>
+<rect x="262" y="1358" width="44" height="18" rx="9" fill="#555" stroke="#555" stroke-width="1"/>
+<text x="284.0" y="1371" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Novo</text>
+<rect x="320" y="1140" width="700" height="56" rx="0" fill="#eee" stroke="#555" stroke-width="1"/>
+<text x="340" y="1164" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Mariana Souza</text>
+<text x="340" y="1182" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#666" font-weight="normal" text-anchor="start" font-style="normal">5511900000001</text>
+<text x="830" y="1173" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Status:</text>
+<rect x="876" y="1156" width="130" height="26" rx="4" fill="#fff" stroke="#555" stroke-width="1"/>
+<text x="886" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Novo</text>
+<text x="996" y="1174" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="end" font-style="normal">▾</text>
+<rect x="340" y="1210" width="260" height="64" rx="8" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="350" y="1224" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Cliente</text>
+<text x="350" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Oi! Quero um orçamento de</text>
+<text x="350" y="1256" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">móveis planejados para cozinha.</text>
+<text x="592" y="1268" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">09:00</text>
+<rect x="740" y="1284" width="260" height="64" rx="8" fill="#d9d9d9" stroke="#888" stroke-width="1"/>
+<text x="750" y="1298" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Atendente (você)</text>
+<text x="750" y="1314" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Olá, Mariana! Claro. Qual o</text>
+<text x="750" y="1330" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">tamanho do ambiente?</text>
+<text x="992" y="1342" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">09:10</text>
+<rect x="340" y="1358" width="260" height="64" rx="8" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="350" y="1372" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Cliente</text>
+<text x="350" y="1388" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">A cozinha tem 3,20 m por 2,50 m.</text>
+<text x="350" y="1404" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Vocês vão até Guarulhos?</text>
+<text x="592" y="1416" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">09:40</text>
+<rect x="320" y="1484" width="700" height="56" rx="0" fill="#eee" stroke="#555" stroke-width="1"/>
+<rect x="336" y="1494" width="570" height="36" rx="18" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="352" y="1517" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#999" font-weight="normal" text-anchor="start" font-style="normal">Digite a resposta para Mariana…</text>
+<rect x="916" y="1494" width="90" height="36" rx="18" fill="#bbb" stroke="#666" stroke-width="1"/>
+<text x="961" y="1517" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal">Enviar</text>
+<text x="340" y="1560" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Cliente (INBOUND) à esquerda, fundo branco; atendente (OUTBOUND) à direita, fundo cinza. Abre na última mensagem.</text>
+<text x="340" y="1576" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Seletor: &lt;select&gt; nativo com Novo / Em atendimento / Fechado. Se a API falhar, volta ao valor anterior e mostra erro.</text>
+</svg>
