@@ -1,5 +1,6 @@
 import { NotFoundError } from "../errors/app-error.js";
 import type { ContactStatus } from "../generated/prisma/client.js";
+import { realtime } from "../realtime/socket.js";
 import { contactRepository } from "../repositories/contact.repository.js";
 
 export async function listContacts() {
@@ -33,5 +34,9 @@ export async function updateContactStatus(
     throw new NotFoundError("Contato não encontrado");
   }
 
-  return contactRepository.updateStatus(contactId, status);
+  const updated = await contactRepository.updateStatus(contactId, status);
+
+  realtime.contactUpdated(updated);
+
+  return updated;
 }

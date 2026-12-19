@@ -1,5 +1,6 @@
 import { NotFoundError } from "../errors/app-error.js";
 import { prisma } from "../lib/prisma.js";
+import { realtime } from "../realtime/socket.js";
 import { contactRepository } from "../repositories/contact.repository.js";
 import { messageRepository } from "../repositories/message.repository.js";
 
@@ -24,17 +25,26 @@ export async function replyToContact(contactId: string, text: string) {
   }
 
   // "Ou tudo, ou nada": a mensagem e a mudança de status entram juntas no banco
-  return prisma.$transaction(async (tx) => {
+  const { message, updatedContact } = await prisma.$transaction(async (tx) => {
     const message = await messageRepository.create(
       { contact_id: contactId, direction: "OUTBOUND", content: text },
       tx,
     );
 
     // Regra do funil: se alguém respondeu, o contato não é mais novo
-    if (contact.status === "NEW") {
-      await contactRepository.updateStatus(contactId, "IN_PROGRESS", tx);
-    }
+    const updatedContact =
+      contact.status === "NEW"
+        ? await contactRepository.updateStatus(contactId, "IN_PROGRESS", tx)
+        : null;
 
-    return message;
+    return { message, updatedContact };
   });
+
+  // Os avisos saem só depois que a transação terminou
+  realtime.reply(contact.phone, message);
+  if (updatedContact) {
+    realtime.contactUpdated(updatedContact);
+  }
+
+  return message;
 }
