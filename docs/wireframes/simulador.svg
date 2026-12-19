@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760">
+<rect width="100%" height="100%" fill="#f4f4f4"/>
+<text x="20" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111" font-weight="bold" text-anchor="start" font-style="normal">Wireframe — Simulador de WhatsApp (/whatsapp)</text>
+<text x="20" y="50" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Baixa fidelidade: só estrutura e hierarquia. Enviada = direita + fundo cinza + rótulo &quot;Você&quot;; recebida = esquerda + fundo branco + rótulo &quot;Atendente&quot;.</text>
+<text x="20" y="88" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">1. Identificação (erro de validação)</text>
+<rect x="20" y="100" width="300" height="560" rx="16" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<text x="170" y="170" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal">Simulador de WhatsApp</text>
+<text x="170" y="192" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="normal">Informe quem é você para começar</text>
+<text x="44" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Nome</text>
+<rect x="44" y="248" width="252" height="36" rx="4" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="54" y="271" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Ana Souza</text>
+<text x="44" y="312" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Telefone (com DDI)</text>
+<rect x="44" y="320" width="252" height="36" rx="4" fill="#fff" stroke="#333" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="54" y="343" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">11900000001</text>
+<text x="44" y="374" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">⚠ Telefone inválido: use DDI + DDD + número,</text>
+<text x="44" y="389" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">ex.: 5511900000001</text>
+<text x="44" y="412" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="start" font-style="normal">Ex.: 5511900000001 (55 = Brasil, 11 = DDD)</text>
+<rect x="44" y="440" width="252" height="40" rx="20" fill="#bbb" stroke="#666" stroke-width="1"/>
+<text x="170" y="465" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal">Entrar</text>
+<text x="30" y="690" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Erro junto do campo, borda destacada.</text>
+<text x="30" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Não avança enquanto houver erro.</text>
+<text x="370" y="88" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">2. Chat (conversa)</text>
+<rect x="370" y="100" width="300" height="560" rx="16" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<rect x="370" y="100" width="300" height="56" rx="16" fill="#cfcfcf" stroke="#555" stroke-width="1"/>
+<rect x="370" y="130" width="300" height="26" rx="0" fill="#cfcfcf" stroke="none" stroke-width="1"/>
+<circle cx="398" cy="128" r="14" fill="#ccc" stroke="#999"/>
+<text x="420" y="124" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Atendimento</text>
+<text x="420" y="140" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Você: Ana Souza · 5511900000001</text>
+<text x="660" y="124" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#222" font-weight="normal" text-anchor="end" font-style="normal">Trocar usuário</text>
+<text x="520" y="182" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#777" font-weight="normal" text-anchor="middle" font-style="normal">Hoje</text>
+<rect x="460" y="196" width="200" height="64" rx="8" fill="#d9d9d9" stroke="#888" stroke-width="1"/>
+<text x="470" y="210" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Você</text>
+<text x="470" y="226" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Oi! Quero um orçamento</text>
+<text x="470" y="242" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">para uma cozinha.</text>
+<text x="652" y="254" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">10:01</text>
+<rect x="380" y="270" width="210" height="64" rx="8" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="390" y="284" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Atendente</text>
+<text x="390" y="300" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">Olá, Ana! Claro. Qual o</text>
+<text x="390" y="316" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">tamanho do ambiente?</text>
+<text x="582" y="328" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">10:03</text>
+<rect x="460" y="344" width="200" height="80" rx="8" fill="#d9d9d9" stroke="#888" stroke-width="1"/>
+<text x="470" y="358" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#555" font-weight="bold" text-anchor="start" font-style="normal">Você</text>
+<text x="470" y="374" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">3,20 m por 2,50 m. Uma</text>
+<text x="470" y="390" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">mensagem longa quebra a</text>
+<text x="470" y="406" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333" font-weight="normal" text-anchor="start" font-style="normal">linha dentro do balão.</text>
+<text x="652" y="418" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#666" font-weight="normal" text-anchor="end" font-style="normal">10:05</text>
+<rect x="380" y="610" width="210" height="36" rx="18" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="394" y="633" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#999" font-weight="normal" text-anchor="start" font-style="normal">Digite uma mensagem</text>
+<rect x="598" y="610" width="62" height="36" rx="18" fill="#eee" stroke="#666" stroke-width="1"/>
+<text x="629" y="633" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#999" font-weight="bold" text-anchor="middle" font-style="normal">Enviar</text>
+<text x="380" y="690" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Enter envia. Botão desabilitado com texto vazio</text>
+<text x="380" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">ou enquanto a mensagem anterior está enviando.</text>
+<text x="720" y="88" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">3. Chat vazio + falha no envio</text>
+<rect x="720" y="100" width="300" height="560" rx="16" fill="#fafafa" stroke="#555" stroke-width="2"/>
+<rect x="720" y="100" width="300" height="56" rx="16" fill="#cfcfcf" stroke="#555" stroke-width="1"/>
+<rect x="720" y="130" width="300" height="26" rx="0" fill="#cfcfcf" stroke="none" stroke-width="1"/>
+<circle cx="748" cy="128" r="14" fill="#ccc" stroke="#999"/>
+<text x="770" y="124" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">Atendimento</text>
+<text x="770" y="140" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#444" font-weight="normal" text-anchor="start" font-style="normal">Você: Ana Souza · 5511900000001</text>
+<text x="1010" y="124" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#222" font-weight="normal" text-anchor="end" font-style="normal">Trocar usuário</text>
+<text x="870" y="350" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#666" font-weight="bold" text-anchor="middle" font-style="normal">Nenhuma mensagem ainda.</text>
+<text x="870" y="370" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="middle" font-style="normal">Mande um oi para o atendimento!</text>
+<rect x="730" y="540" width="280" height="56" rx="4" fill="#eee" stroke="#333" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="742" y="562" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" font-weight="bold" text-anchor="start" font-style="normal">⚠ Não foi possível enviar.</text>
+<text x="742" y="580" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" font-weight="normal" text-anchor="start" font-style="normal">Verifique a conexão e tente de novo.</text>
+<rect x="730" y="610" width="210" height="36" rx="18" fill="#fff" stroke="#888" stroke-width="1"/>
+<text x="744" y="633" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="normal" text-anchor="start" font-style="normal">Oi, tudo bem?</text>
+<rect x="948" y="610" width="62" height="36" rx="18" fill="#bbb" stroke="#666" stroke-width="1"/>
+<text x="979" y="633" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal">Enviar</text>
+<text x="730" y="690" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">O texto continua no campo para</text>
+<text x="730" y="706" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">tentar de novo.</text>
+<text x="20" y="745" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#777" font-weight="normal" text-anchor="start" font-style="italic">Dados mostrados vêm da API: name, phone (identificação), content e created_at (balões).</text>
+</svg>
