@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { sendWebhookMessage } from "../../api/client";
+import { connectSocket, socket } from "../../api/socket";
 import type { Message } from "../../api/types";
 import { MessageBubble } from "../MessageBubble";
 import { MessageInput } from "../MessageInput";
@@ -18,6 +19,39 @@ export function ChatScreen({ identity, onSwitchUser }: Props) {
   const [error, setError] = useState<string | null>(null);
   const sendingRef = useRef(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  // Tempo real: entra na sala do próprio telefone e escuta as respostas
+  useEffect(() => {
+    const phone = identity.phone;
+
+    // As salas se perdem quando a conexão cai. O "connect" dispara também
+    // na reconexão, então é ali que entramos na sala.
+    function joinRoom() {
+      socket.emit("phone:join", phone);
+    }
+
+    function handleReply(message: Message) {
+      // Confere pelo id para nunca mostrar a mesma resposta duas vezes
+      setMessages((current) =>
+        current.some((item) => item.id === message.id)
+          ? current
+          : [...current, message],
+      );
+    }
+
+    socket.on("connect", joinRoom);
+    socket.on("message:reply", handleReply);
+    if (socket.connected) joinRoom();
+    else connectSocket();
+
+    // Limpeza: sem ela, o StrictMode (que roda o efeito duas vezes) e a troca
+    // de usuário deixariam listeners repetidos, e as mensagens duplicariam.
+    return () => {
+      socket.off("connect", joinRoom);
+      socket.off("message:reply", handleReply);
+      if (socket.connected) socket.emit("phone:leave", phone);
+    };
+  }, [identity.phone]);
 
   // Sempre que chega mensagem nova, rola até o fim
   useEffect(() => {
