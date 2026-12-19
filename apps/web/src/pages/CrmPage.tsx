@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getContacts } from "../api/client";
 import type { ContactListItem } from "../api/types";
 import { ContactList } from "../components/crm/ContactList";
+import { Conversation } from "../components/crm/Conversation";
 
 export function CrmPage() {
   const [contacts, setContacts] = useState<ContactListItem[]>([]);
@@ -41,6 +42,9 @@ export function CrmPage() {
     setReloadKey((key) => key + 1);
   }
 
+  const selectedContact =
+    contacts.find((contact) => contact.id === selectedId) ?? null;
+
   return (
     <div className="flex h-screen flex-col bg-gray-100">
       <header className="bg-emerald-700 px-6 py-3 text-white">
@@ -64,8 +68,14 @@ export function CrmPage() {
           </div>
         </aside>
 
-        <main className="flex flex-1 items-center justify-center text-gray-500">
-          Selecione um contato para ver a conversa
+        <main className="flex min-w-0 flex-1 flex-col">
+          {selectedContact ? (
+            <Conversation key={selectedContact.id} contact={selectedContact} />
+          ) : (
+            <p className="m-auto text-gray-500">
+              Selecione um contato para ver a conversa
+            </p>
+          )}
         </main>
       </div>
     </div>
