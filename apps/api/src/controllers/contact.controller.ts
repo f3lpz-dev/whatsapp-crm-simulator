@@ -1,9 +1,13 @@
 import type { Request, Response } from "express";
-import { listContacts } from "../services/contact.service.js";
+import {
+  listContacts,
+  updateContactStatus,
+} from "../services/contact.service.js";
 import {
   contactIdParamsSchema,
   messagesQuerySchema,
   replyMessageSchema,
+  updateStatusSchema,
 } from "../schemas/contact.schema.js";
 import {
   listContactMessages,
@@ -32,4 +36,13 @@ export async function handleReplyToContact(req: Request, res: Response) {
   const message = await replyToContact(id, text);
 
   res.status(201).json(message);
+}
+
+export async function handleUpdateContactStatus(req: Request, res: Response) {
+  const { id } = contactIdParamsSchema.parse(req.params);
+  const { status } = updateStatusSchema.parse(req.body);
+
+  const contact = await updateContactStatus(id, status);
+
+  res.status(200).json(contact);
 }

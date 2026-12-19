@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ContactStatus } from "../generated/prisma/client.js";
 
 // O :id da URL precisa ser um UUID
 export const contactIdParamsSchema = z.object({
@@ -21,4 +22,11 @@ export const replyMessageSchema = z.object({
     .string({ error: "Informe a mensagem" })
     .trim()
     .min(1, "A mensagem não pode estar vazia"),
+});
+
+// Corpo da mudança de status: { status }, só com os valores do enum do Prisma
+export const updateStatusSchema = z.object({
+  status: z.enum(ContactStatus, {
+    error: "O status precisa ser NEW, IN_PROGRESS ou CLOSED",
+  }),
 });
