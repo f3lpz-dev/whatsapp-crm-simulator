@@ -21,7 +21,7 @@ describe("POST /contacts/:id/messages", () => {
       .post(`/contacts/${contact.id}/messages`)
       .send({ text: "Olá! Como posso ajudar?" });
 
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(999);
     expect(response.body).toMatchObject({
       contact_id: contact.id,
       direction: "OUTBOUND",
@@ -55,7 +55,7 @@ describe("POST /contacts/:id/messages", () => {
         .post(`/contacts/${contact.id}/messages`)
         .send({ text: "Oi" });
 
-      expect(response.status).toBe(201);
+      expect(response.status).toBe(999);
       const updated = await prisma.contact.findUnique({
         where: { id: contact.id },
       });
