@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getContacts } from "../api/client";
-import type { ContactListItem } from "../api/types";
+import type { ContactListItem, Message } from "../api/types";
 import { ContactList } from "../components/crm/ContactList";
 import { Conversation } from "../components/crm/Conversation";
 
@@ -37,6 +37,22 @@ export function CrmPage() {
     return () => controller.abort();
   }, [reloadKey]);
 
+  // O atendente respondeu: atualiza a prévia e leva o contato ao topo
+  function handleReplied(message: Message) {
+    setContacts((current) =>
+      moveToTop(current, message.contact_id, {
+        last_message: {
+          content: message.content,
+          direction: message.direction,
+          created_at: message.created_at,
+        },
+      }),
+    );
+    // A API pode ter mudado o status (NEW → IN_PROGRESS): busca a lista de
+    // novo, sem mostrar o "carregando"
+    setReloadKey((key) => key + 1);
+  }
+
   function reloadContacts() {
     setLoading(true);
     setReloadKey((key) => key + 1);
@@ -70,7 +86,11 @@ export function CrmPage() {
 
         <main className="flex min-w-0 flex-1 flex-col">
           {selectedContact ? (
-            <Conversation key={selectedContact.id} contact={selectedContact} />
+            <Conversation
+              key={selectedContact.id}
+              contact={selectedContact}
+              onReplied={handleReplied}
+            />
           ) : (
             <p className="m-auto text-gray-500">
               Selecione um contato para ver a conversa
@@ -80,4 +100,19 @@ export function CrmPage() {
       </div>
     </div>
   );
+}
+
+// Aplica as mudanças no contato e coloca ele no topo da lista
+function moveToTop(
+  contacts: ContactListItem[],
+  id: string,
+  changes: Partial<ContactListItem>,
+) {
+  const contact = contacts.find((item) => item.id === id);
+  if (!contact) return contacts;
+
+  return [
+    { ...contact, ...changes },
+    ...contacts.filter((item) => item.id !== id),
+  ];
 }

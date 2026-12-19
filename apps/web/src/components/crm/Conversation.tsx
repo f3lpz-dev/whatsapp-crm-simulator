@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import { getContactMessages } from "../../api/client";
+import { getContactMessages, replyToContact } from "../../api/client";
 import type { ContactListItem, Message } from "../../api/types";
 import { MessageBubble } from "../MessageBubble";
+import { MessageInput } from "../MessageInput";
 
 type Props = {
   contact: ContactListItem;
+  onReplied: (message: Message) => void;
 };
 
 // O CrmPage usa key={contact.id}: trocar de contato monta uma conversa nova,
 // com o state zerado.
-export function Conversation({ contact }: Props) {
+export function Conversation({ contact, onReplied }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Campo de resposta. Como a conversa é recriada a cada contato (key),
+  // o texto digitado nunca vai para a pessoa errada.
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const sendingRef = useRef(false);
 
   useEffect(() => {
     // Ao trocar rápido de contato, a limpeza cancela a busca anterior.
@@ -37,6 +46,32 @@ export function Conversation({ contact }: Props) {
 
     return () => controller.abort();
   }, [contact.id]);
+
+  async function handleSend() {
+    if (sendingRef.current || text.trim() === "") return;
+    sendingRef.current = true;
+    setSending(true);
+    setSendError(null);
+
+    try {
+      const message = await replyToContact(contact.id, text);
+      setMessages((current) =>
+        current.some((item) => item.id === message.id)
+          ? current
+          : [...current, message],
+      );
+      setText("");
+      onReplied(message);
+    } catch (err) {
+      // O texto continua no campo, para tentar de novo
+      setSendError(
+        err instanceof Error ? err.message : "Não foi possível enviar.",
+      );
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  }
 
   // Abre na última mensagem
   useEffect(() => {
@@ -91,6 +126,24 @@ export function Conversation({ contact }: Props) {
           ))
         )}
       </div>
+
+      <footer className="space-y-2 border-t border-gray-200 bg-gray-50 px-6 py-3">
+        {sendError && (
+          <p
+            role="alert"
+            className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800"
+          >
+            {sendError}
+          </p>
+        )}
+        <MessageInput
+          value={text}
+          onChange={setText}
+          onSend={handleSend}
+          sending={sending}
+          placeholder={`Responder ${contact.name}`}
+        />
+      </footer>
     </section>
   );
 }
