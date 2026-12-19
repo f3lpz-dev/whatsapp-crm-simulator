@@ -183,6 +183,11 @@ As decisões técnicas estão registradas como ADRs (Architecture Decision Recor
 
 - [001 - Escolha da stack](docs/decisoes/001-stack.md)
 - [002 - Webhook para entrada e WebSocket para tempo real](docs/decisoes/002-webhook-e-websocket.md)
+- [003 - ESLint e Prettier para qualidade e formatação](docs/decisoes/003-eslint-e-prettier.md)
+- [004 - Código em inglês, interface em português](docs/decisoes/004-nomes-em-ingles-e-interface-em-portugues.md)
+- [005 - Telefone normalizado como identificador do contato](docs/decisoes/005-telefone-normalizado-como-identificador.md)
+- [006 - Testes da API com banco real separado](docs/decisoes/006-testes-com-banco-real-separado.md)
+- [007 - Wireframes em SVG versionado, em vez de Figma](docs/decisoes/007-wireframes-em-svg.md)
 
 ## Estrutura do repositório
 
